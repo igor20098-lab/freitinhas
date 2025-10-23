@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freitas Instalações Hidráulicas — Orçamento</title>
+  <meta name="description" content="Freitas Instalações Hidráulicas — Hidráulica, aquecimento, gás e piscinas. Atendemos em todo o Brasil. Entre em contato para orçamento.">
+  <style>
+    :root {
+      --accent: #0b76ef;
+      --accent-light: #3da0ff;
+      --dark: #0b2435;
+      --muted: #6b7280;
+      --bg: #f7faff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      margin: 0;
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0b76ef 0%, #0b2435 100%);
+      color: #fff;
+      padding: 28px 18px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand img {
+      border-radius: 8px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      margin: 0;
+      color: #fff;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 50px 0;
+    }
+
+    .lead {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      color: #111; /* <-- adicionei esta linha para deixar o texto bem escuro */
+    }
+
+    .card p,
+    .card li,
+    .card h3,
+    .card h4 {
+      color: #111; /* garante que todo texto interno fique visível */
+    }
+
+
+    
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(11,37,53,0.12);
+    }
+
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .service {
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .service:hover {
+      background: var(--accent-light);
+    }
+
+    /* GRID PRINCIPAL */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+    }
+
+    form .field {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    input[type=text],
+    input[type=email],
+    textarea {
+      padding: 10px 12px;
+      border: 1px solid #dce3eb;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(11,118,239,0.15);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-light);
+    }
+
+    .meta {
+      font-size: 15px;
+      color: #475569;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #0b2435;
+      padding: 24px 0;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+    /* CARROSSEL */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-top: 24px;
+    }
+
+    .carousel-slide {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide-item {
+      min-width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-right: 12px; /* espaçamento entre vídeos */
+    }
+
+    .slide-item:last-child {
+      margin-right: 0; /* remove sobra no último vídeo */
+    }
+
+    .slide-item img,
+    .slide-item video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 12px;
+      height: auto;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(11, 118, 239, 0.8);
+      border: none;
+      color: #fff;
+      padding: 10px 14px;
+      cursor: pointer;
+      border-radius: 50%;
+      font-size: 18px;
+      z-index: 10;
+      transition: background 0.3s ease;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(11, 118, 239, 1);
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    @media (min-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 380px; }
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 22px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container brand">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <img src="1.png" alt="Freitas Instalações Hidráulicas" width="56" height="56">
+        <div>
+          <h1>Freitas Instalações Hidráulicas</h1>
+          <div class="small">Rua João Cechinel, 593 — Pio Corrêa, Criciúma - SC • Atendemos em todo o Brasil</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <p class="lead">Somos especialistas em <strong>hidráulica, aquecimento, gás, prevenção de incêndio e piscinas</strong>. Projetos, manutenção e instalações residenciais e comerciais. Preencha o formulário ao lado ou use os contatos para solicitar um orçamento — retorno rápido.</p>
+        <div class="services">
+          <div class="service">Hidráulica</div>
+          <div class="service">Aquecimento</div>
+          <div class="service">Gás</div>
+          <div class="service">Piscinas</div>
+          <div class="service">Manutenção</div>
+          <div class="service">Projetos</div>
+          <div class="service">Prevenção de Incêndio</div>
+        </div>
+      </div>
+
+      <!-- CARROSSEL -->
+      <div class="carousel-container card">
+        <button class="carousel-btn prev">&#10094;</button>
+        <div class="carousel-slide">
+          <div class="slide-item">
+            <video src="freitas.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="slide-item">
+            <video src="freitas2.mp4" autoplay muted loop playsinline></video>
+          </div>
+        </div>
+        <button class="carousel-btn next">&#10095;</button>
+      </div>
+
+      <section class="card" style="margin-top:24px;">
+        <h3>Alguns de nossos trabalhos</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px;">
+           <video src="inst3.mp4"
+             style="width:100%;border-radius:8px;object-fit:cover;"
+             controls muted loop playsinline onplay="this.muted=true"></video>
+
+           <video src="inst2.mp4"
+             style="width:100%;border-radius:8px;object-fit:cover;"
+             controls muted loop playsinline onplay="this.muted=true"></video>
+
+           <video src="inst.mp4"
+             style="width:100%;border-radius:8px;object-fit:cover;"
+             controls muted loop playsinline onplay="this.muted=true"></video>
+
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:24px;">
+        <h3>O que nossos clientes dizem</h3>
+        <blockquote class="small" style="margin-top:10px;color:#334155;">“A empresa é excelente! Prestam um serviço rápido e eficiente, com uma equipe muito profissional e caprichosa. Os produtos têm ótima qualidade e a entrega é sempre ágil. Recomendo.” — <strong>Katia A., Criciúma/SC</strong></blockquote>
+      </section>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h3>Como funciona</h3>
+            <p class="meta">Descreva o serviço desejado, endereço e prazo — enviaremos uma estimativa inicial e agendaremos visita técnica, se necessário.</p>
+            <h4 style="margin-top:10px;">Dicas para solicitar orçamento</h4>
+            <ul class="small" style="margin-top:6px;">
+              <li>Envie fotos do local e do problema.</li>
+              <li>Informe medidas (quando houver).</li>
+              <li>Mencione se o atendimento é residencial ou comercial.</li>
+            </ul>
+          </div>
+
+          <div class="card contact-info">
+            <section class="card">
+              <h3>Onde estamos</h3>
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.283060510276!2d-49.3615032!3d-28.677376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952179cd118e66e1%3A0xd6838005c64d9edb!2sFreitas%20Instala%C3%A7%C3%B5es%20Hidr%C3%A1ulicas!5e0!3m2!1spt-BR!2sbr!4v0000000000000"
+                width="100%" height="300" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+            </section>
+            <div class="info-item"><strong>Endereço:</strong><span>Rua João Cechinel, 593 — Pio Corrêa, Criciúma - SC</span></div>
+            <div class="info-item"><strong>E-mail:</strong><span>ecommercefreitas02@gmail.com</span></div>
+            <div class="info-item"><strong>WhatsApp:</strong><span>+55 48 99656-6997</span></div>
+          </div>
+        </div>
+
+        <aside>
+          <form id="contactForm" class="card" onsubmit="return handleSubmit(event)">
+            <h3>Peça seu orçamento</h3>
+            <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" required placeholder="Seu nome"></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required placeholder="seu@exemplo.com"></div>
+            <div class="field"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone" type="text" required placeholder="+55 99 9 9999-9999"></div>
+            <div class="field"><label for="servico">Serviço desejado</label><input id="servico" name="servico" type="text" placeholder="Ex: Instalação de aquecedor a gás"></div>
+            <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" placeholder="Descreva o projeto e cole aqui o link das fotos (Drive, WhatsApp, etc.)" required></textarea></div>
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;">
+              <button class="btn" type="submit">Enviar pedido</button>
+              <div class="small">ou envie para: <a id="mailtoLink" href="#">ecommercefreitas02@gmail.com</a></div>
+            </div>
+            <div id="status" class="small" style="margin-top:10px;color:#0b76ef;display:none"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="ano"></span> Freitas Instalações Hidráulicas — Todos os direitos reservados
+  </footer>
+
+  <script>
+    const BUSINESS_EMAIL = 'ecommercefreitas02@gmail.com';
+    const WHATSAPP = '+5548996566997';
+
+    document.getElementById('ano').textContent = new Date().getFullYear();
+    document.getElementById('mailtoLink').href = 'mailto:' + BUSINESS_EMAIL;
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const servico = document.getElementById('servico').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      const text = `Olá, quero um orçamento na Freitas Instalações Hidráulicas.%0A%0A` +
+                   `Nome: ${nome}%0A` +
+                   `E-mail: ${email}%0A` +
+                   `Telefone: ${telefone}%0A` +
+                   `Serviço: ${servico}%0A%0A` +
+                   `${mensagem}`;
+
+      const waLink = `https://wa.me/${WHATSAPP.replace(/\D/g,'')}?text=${text}`;
+      window.open(waLink, '_blank');
+
+      const status = document.getElementById('status');
+      status.style.display = 'block';
+      status.textContent = 'Seu pedido foi iniciado via WhatsApp. Caso prefira, envie também por e-mail.';
+      return false;
+    }
+
+    // CARROSSEL
+    const slideContainer = document.querySelector('.carousel-slide');
+    const slides = document.querySelectorAll('.slide-item');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    let counter = 0;
+
+    function updateSlide(){
+      slideContainer.style.transform = `translateX(-${counter * 100}%)`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      counter = (counter === 0) ? slides.length - 1 : counter - 1;
+      updateSlide();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      counter = (counter === slides.length - 1) ? 0 : counter + 1;
+      updateSlide();
+    });
+    document.querySelectorAll('video').forEach(v => {
+      v.muted = true;
+      v.volume = 0;
+    });
+  </script>
+</body>
+</html>
